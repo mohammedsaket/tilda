@@ -30,7 +30,7 @@ function ConsoleLayout() {
       <DesktopSidebar />
 
       {/* Main Content Area */}
-      <div id="main-workspace" className="flex-1 min-w-0 flex flex-col">
+      <div id="main-workspace" className="flex-1 min-w-0 w-full flex flex-col">
         <TabletHeader />
         <DesktopTopBar />
 

@@ -95,7 +95,7 @@ export function OverviewDashboard() {
     .join(' ');
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col w-full min-w-0">
       {/* Mobile Top Header (Screen 6c) */}
       <header className="md:hidden bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between">
         <div className="flex items-center gap-gutter-sm">
@@ -119,7 +119,7 @@ export function OverviewDashboard() {
         </button>
       </header>
 
-      <main className="p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md lg:gap-gutter-lg max-w-[1200px] w-full pb-[80px] md:pb-gutter-xl">
+      <main className="w-full min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md lg:gap-gutter-lg pb-[80px] md:pb-gutter-xl">
         {/* Screen 5: Sync Error Banner (if simulated) */}
         {systemMode === 'sync_error' && (
           <section aria-label="Sync error state" className="flex flex-col gap-gutter-sm">

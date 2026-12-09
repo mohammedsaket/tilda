@@ -1,2 +1,0 @@
-Make it Real , And Functionality Should work 
- You can hotlink images from the html

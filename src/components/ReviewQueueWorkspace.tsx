@@ -157,7 +157,7 @@ export function ReviewQueueWorkspace() {
   }
 
   return (
-    <div className="flex-1 flex flex-col min-h-0">
+    <div className="flex-1 flex flex-col min-h-0 w-full min-w-0">
       {/* Sync Error Banner on Queue */}
       {systemMode === 'sync_error' && (
         <div
@@ -216,7 +216,7 @@ export function ReviewQueueWorkspace() {
       )}
 
       {/* Master-Detail Split Workspace */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+      <main className="flex-1 w-full min-w-0 grid grid-cols-1 lg:grid-cols-12 min-h-0">
         {/* Left Master List (Hidden on <lg when detail is open on tablet/mobile) */}
         <section
           aria-label="Review items list"
