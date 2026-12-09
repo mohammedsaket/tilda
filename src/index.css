@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #166534;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+
+  --color-warning: #92400E;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+
+  --color-info: #1D4ED8;
+  --color-on-info: #FFFFFF;
+  --color-info-container: #DBEAFE;
+  --color-on-info-container: #1E3A8A;
+
+  --color-neutral: #444748;
+  --color-on-neutral: #FFFFFF;
+  --color-neutral-container: #ECEEEF;
+  --color-on-neutral-container: #2E3132;
+
+  --color-light-primary: #0D5C63;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #106D75;
+  --color-light-on-primary-container: #D5F6FF;
+  --color-light-primary-tint: #EDF5F6;
+  --color-light-on-primary-tint: #0A464C;
+
+  --color-light-secondary: #3B5BDB;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #EDF2FF;
+  --color-light-on-secondary-container: #2B44B8;
+
+  --color-light-tertiary: #623707;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFEEE2;
+  --color-light-on-tertiary-container: #4B2700;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #FAF9F6;
+  --color-light-on-background: #18181B;
+  --color-light-surface: #FAF9F6;
+  --color-light-surface-dim: #E4E4E7;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4F4F2;
+  --color-light-surface-container: #EEEEEC;
+  --color-light-surface-container-high: #E6E6E3;
+  --color-light-surface-container-highest: #DFDFDC;
+  --color-light-on-surface: #18181B;
+  --color-light-surface-variant: #E5E7EB;
+  --color-light-on-surface-variant: #4B5563;
+  --color-light-outline: #6B7280;
+  --color-light-outline-variant: #E2E4E6;
+  --color-light-inverse-surface: #1F2937;
+  --color-light-inverse-on-surface: #F9FAFB;
+
+  --color-dark-primary: #8DD1E1;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+
+  --font-headline: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
+  --font-editorial: "Newsreader", Georgia, serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.text-headline-lg {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.4px;
+  font-weight: 500;
+}
+
+.text-headline-sm {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+
+.text-title-sm {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+
+.text-body-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 400;
+}
+
+.text-label-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.text-label-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  font-weight: 500;
+}
+
+.text-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}
+
+.text-mono-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 500;
+}

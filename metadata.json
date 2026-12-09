@@ -1,0 +1,5 @@
+{
+  "name": "Oversight Console",
+  "description": "Clinical operations supervision console for AI teammate oversight, human-in-the-loop eTMF classification review, and 21 CFR Part 11 audit trails.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,672 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Queue &amp; Item Detail — Oversight Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cccb7af961fed3ec===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'neutral': '#444748',
+        'on-neutral': '#FFFFFF',
+        'neutral-container': '#ECEEEF',
+        'on-neutral-container': '#2E3132',
+        'light-primary': '#0D5C63',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#106D75',
+        'light-on-primary-container': '#D5F6FF',
+        'light-primary-tint': '#EDF5F6',
+        'light-on-primary-tint': '#0A464C',
+        'light-secondary': '#3B5BDB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDF2FF',
+        'light-on-secondary-container': '#2B44B8',
+        'light-tertiary': '#623707',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE2',
+        'light-on-tertiary-container': '#4B2700',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#E4E4E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F2',
+        'light-surface-container': '#EEEEEC',
+        'light-surface-container-high': '#E6E6E3',
+        'light-surface-container-highest': '#DFDFDC',
+        'light-on-surface': '#18181B',
+        'light-surface-variant': '#E5E7EB',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#E2E4E6',
+        'light-inverse-surface': '#1F2937',
+        'light-inverse-on-surface': '#F9FAFB',
+        'dark-primary': '#8DD1E1',
+        'dark-on-primary': '#00363F',
+        'dark-primary-container': '#0F6270',
+        'dark-on-primary-container': '#97DBEB',
+        'dark-secondary': '#B1CBD2',
+        'dark-on-secondary': '#1C3439',
+        'dark-secondary-container': '#324B50',
+        'dark-on-secondary-container': '#A0BAC0',
+        'dark-tertiary': '#FAB97F',
+        'dark-on-tertiary': '#4B2700',
+        'dark-tertiary-container': '#7E4E1E',
+        'dark-on-tertiary-container': '#FFC593',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E1E3E4',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#272B2B',
+        'dark-surface-container-highest': '#323536',
+        'dark-on-surface': '#E1E3E4',
+        'dark-surface-variant': '#3F484B',
+        'dark-on-surface-variant': '#BFC8CB',
+        'dark-outline': '#899295',
+        'dark-outline-variant': '#3F484B',
+        'dark-inverse-surface': '#E1E3E4',
+        'dark-inverse-on-surface': '#2E3132',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } .font-editorial { font-family: 'Newsreader', Georgia, serif; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <!-- ARIA Live Region for screen reader confirmations -->
+  <div id="aria-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="min-h-screen flex bg-light-surface">
+    <!-- Persistent Left Navigation (Shell Parity) -->
+    <aside aria-label="Primary navigation" class="w-[240px] shrink-0 min-h-screen bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-light-surface-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            </div>
+            <div>
+              <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface block">Oversight Console</span>
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant block">ClinOps Supervision</span>
+            </div>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Study scope</span>
+            <select aria-label="Study scope" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <option selected>All studies (4 live)</option>
+              <option>ONC-301 · Phase 3 Oncology</option>
+              <option>CARD-210 · Phase 2 Cardiology</option>
+              <option>GENE-105 · Phase 1 Gene Therapy</option>
+              <option>NEURO-402 · Phase 3 Neurology</option>
+            </select>
+          </label>
+        </div>
+
+        <nav class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../overview-desktop/OverviewDashboard.html" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="text-label-md">Overview</span>
+            </span>
+          </a>
+
+          <a href="#" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded bg-light-primary-tint text-light-on-primary-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inbox</span>
+              <span data-design-text-token="label-md" class="text-label-md font-semibold">Review Queue</span>
+            </span>
+            <span id="nav-queue-count" class="inline-flex items-center justify-center px-gutter-sm py-0.5 min-w-[24px] rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-outline-variant tabular-nums">
+              <span data-design-text-token="label-sm" class="text-label-sm">12</span>
+            </span>
+          </a>
+
+          <a href="../overview-desktop/OverviewDashboard.html#teammates" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-md" class="text-label-md">Teammates</span>
+            </span>
+          </a>
+
+          <div aria-disabled="true" class="flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant cursor-not-allowed">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+              <span data-design-text-token="label-md" class="text-label-md">Audit Log</span>
+            </span>
+            <span data-design-text-token="label-sm" class="text-label-sm bg-neutral-container text-on-neutral-container px-1.5 py-0.5 rounded">Next</span>
+          </div>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-light-surface-variant flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-sm" class="text-label-sm font-semibold">DM</span>
+        </div>
+        <div class="min-w-0">
+          <p data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Dana Mercer</p>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">ClinOps Lead</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar (Shell Parity) -->
+      <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Review Queue</h1>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Human judgment for uncertain AI calls · Dec 2026</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="text-label-sm">Last synced 2 min ago</span>
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+              <span data-design-text-token="label-sm" class="text-label-sm">Refresh</span>
+            </button>
+          </div>
+          <div role="group" aria-label="Date range" class="inline-flex rounded border border-light-outline-variant bg-light-surface-container-low p-0.5">
+            <button type="button" class="px-gutter-sm py-1 rounded-sm text-label-sm text-light-on-surface-variant">7d</button>
+            <button type="button" aria-pressed="true" class="px-gutter-sm py-1 rounded-sm bg-light-surface-container-lowest text-label-sm text-light-on-surface border border-light-outline-variant shadow-sm">30d</button>
+            <button type="button" class="px-gutter-sm py-1 rounded-sm text-label-sm text-light-on-surface-variant">90d</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Master-Detail Split Workspace -->
+      <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+        <!-- Left Master List (40% -> 5 cols) -->
+        <section aria-label="Review items list" class="lg:col-span-5 border-r border-light-outline-variant bg-light-surface-container-lowest flex flex-col justify-between">
+          <div>
+            <!-- Underlined Teammate Scope Tabs (matching Inbox reference) -->
+            <div class="px-gutter-lg pt-gutter-sm border-b border-light-surface-variant flex items-center gap-gutter-lg">
+              <button type="button" class="pb-gutter-sm border-b-2 border-light-secondary text-label-md font-semibold text-light-secondary">All <span class="tabular-nums text-light-on-surface-variant font-normal">47</span></button>
+              <button type="button" class="pb-gutter-sm border-b-2 border-transparent text-label-md text-light-on-surface-variant hover:text-light-on-surface">TMF <span class="tabular-nums">29</span></button>
+              <button type="button" class="pb-gutter-sm border-b-2 border-transparent text-label-md text-light-on-surface-variant hover:text-light-on-surface">Sites <span class="tabular-nums">18</span></button>
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div class="p-gutter-md border-b border-light-surface-variant flex flex-col gap-gutter-sm">
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" aria-label="Search document name, site, or ID" placeholder="Search document, site, or ID…" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-9 pr-gutter-sm py-2 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              </div>
+
+              <!-- Filter Chips -->
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-light-primary-tint text-light-on-primary-tint border border-light-primary/30 text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span>Study: All (4)</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant text-label-sm hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span>Site</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant text-label-sm hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span>Teammate</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant text-label-sm hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span>Item type</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-warning-container text-on-warning-container border border-warning/20 text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span>Confidence: Med/Low</span>
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+
+              <!-- Results Count, Sort & Clear -->
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="results-count" data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant tabular-nums">12 of 47 items · 1 filter active</span>
+                  <button type="button" class="text-label-sm text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">Clear all filters</button>
+                </div>
+                <label class="flex items-center gap-gutter-xs text-label-sm text-light-on-surface-variant">
+                  <span>Sort:</span>
+                  <select aria-label="Sort queue" class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-0.5 px-gutter-xs text-label-sm text-light-on-surface focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+                    <option selected>Urgency (default)</option>
+                    <option>Confidence low → high</option>
+                    <option>Oldest first</option>
+                    <option>Study</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <!-- Bulk Action Bar -->
+            <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <input type="checkbox" id="select-all" aria-label="Select all visible items" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Select items</span>
+              </div>
+              <div class="relative group">
+                <button type="button" disabled title="Bulk approve is only enabled when all selected items have High confidence (≥90%)." class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded bg-light-surface-container-high text-light-on-surface-variant border border-light-outline-variant cursor-not-allowed text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">done_all</span>
+                  <span>Approve selected</span>
+                </button>
+                <div role="tooltip" class="hidden group-hover:block absolute right-0 top-full mt-1 w-64 p-gutter-sm rounded bg-light-inverse-surface text-light-inverse-on-surface text-label-sm z-20">
+                  Bulk approve is only enabled for High-confidence items (≥90%).
+                </div>
+              </div>
+            </div>
+
+            <!-- Queue List Rows -->
+            <ul id="queue-list" class="divide-y divide-light-surface-variant" role="listbox" aria-label="Items awaiting review">
+              <!-- Row 1 (Selected) -->
+              <li id="row-1" role="option" aria-selected="true" tabindex="0" onclick="selectItem(1)" class="p-gutter-md bg-light-primary-tint border-l-4 border-light-primary cursor-pointer flex items-start gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+                <input type="checkbox" aria-label="Select Monitoring Visit Report?" onclick="event.stopPropagation()" class="mt-1 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Monitoring Visit Report?</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">help</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm">71% Med</span>
+                    </span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">MVR_Site114_2026-11-03.pdf</span>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm text-label-sm text-light-on-surface-variant">
+                    <span class="inline-flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">smart_toy</span>
+                      <span>ONC-301 · Site 114 – Charité Berlin (DE)</span>
+                    </span>
+                    <span class="inline-flex items-center gap-gutter-xs text-light-error font-medium tabular-nums">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                      <span>Due in 6h · waiting 2d</span>
+                    </span>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Row 2 -->
+              <li id="row-2" role="option" aria-selected="false" tabindex="0" onclick="selectItem(2)" class="p-gutter-md bg-light-surface-container-lowest hover:bg-light-surface-container-low cursor-pointer flex items-start gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+                <input type="checkbox" aria-label="Select Site Delegation Log conflict" onclick="event.stopPropagation()" class="mt-1 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Conflicting document versions</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-light-error-container text-light-on-error-container tabular-nums shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm">54% Low</span>
+                    </span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">SDL_Site207_2026-12-04_v3.pdf</span>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm text-label-sm text-light-on-surface-variant">
+                    <span class="inline-flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">smart_toy</span>
+                      <span>CARD-210 · Site 207 – Mayo Clinic (US)</span>
+                    </span>
+                    <span class="inline-flex items-center gap-gutter-xs text-warning font-medium tabular-nums">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                      <span>Due in 14h · waiting 4d</span>
+                    </span>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Row 3 -->
+              <li id="row-3" role="option" aria-selected="false" tabindex="0" onclick="selectItem(3)" class="p-gutter-md bg-light-surface-container-lowest hover:bg-light-surface-container-low cursor-pointer flex items-start gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+                <input type="checkbox" aria-label="Select Credential expiring" onclick="event.stopPropagation()" class="mt-1 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Credential expiring (18 days)</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm">92% High</span>
+                    </span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">MedLicense_Site058_DrLaurent.pdf</span>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm text-label-sm text-light-on-surface-variant">
+                    <span class="inline-flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-[14px] text-info" aria-hidden="true">smart_toy</span>
+                      <span>NEURO-402 · Site 058 – Hôpital Cochin (FR)</span>
+                    </span>
+                    <span class="tabular-nums">waiting 1d</span>
+                  </div>
+                </div>
+              </li>
+
+              <!-- Row 4 -->
+              <li id="row-4" role="option" aria-selected="false" tabindex="0" onclick="selectItem(4)" class="p-gutter-md bg-light-surface-container-lowest hover:bg-light-surface-container-low cursor-pointer flex items-start gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary">
+                <input type="checkbox" aria-label="Select Site correction stalled" onclick="event.stopPropagation()" class="mt-1 rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Site correction stalled (6 days)</span>
+                    <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">help</span>
+                      <span data-design-text-token="label-sm" class="text-label-sm">78% Med</span>
+                    </span>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">IRB_Approval_Site331_Amend2.pdf</span>
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm text-label-sm text-light-on-surface-variant">
+                    <span class="inline-flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-[14px] text-info" aria-hidden="true">smart_toy</span>
+                      <span>GENE-105 · Site 331 – Apollo Chennai (IN)</span>
+                    </span>
+                    <span class="tabular-nums">waiting 3d</span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Keyboard Shortcut Hints Footer -->
+          <footer class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-t border-light-outline-variant flex flex-wrap items-center gap-gutter-md text-label-sm text-light-on-surface-variant">
+            <span><kbd class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">J</kbd>/<kbd class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">K</kbd> Next/Prev</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">A</kbd> Approve</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">C</kbd> Correct</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">R</kbd> Reassign</span>
+            <span><kbd class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm">?</kbd> Shortcuts</span>
+          </footer>
+        </section>
+
+        <!-- Right Detail Pane (60% -> 7 cols) -->
+        <section aria-label="Review item detail" class="lg:col-span-7 bg-light-surface p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Detail Header (Primary Background Card) -->
+          <header class="bg-light-primary text-light-on-primary rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-primary-container">REV-2026-4812</span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                    <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">Needs review</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container tabular-nums">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">help</span>
+                    <span data-design-text-token="label-sm" class="text-label-sm">71% Confidence</span>
+                  </span>
+                </div>
+                <h2 id="detail-title" data-design-text-token="headline-lg" class="font-editorial text-headline-lg text-light-on-primary">Monitoring Visit Report?</h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-gutter-sm py-0.5 rounded bg-light-on-primary/15 border border-light-on-primary/20 font-mono text-mono-sm text-light-on-primary">ONC-301</span>
+                  <span class="px-gutter-sm py-0.5 rounded bg-light-on-primary/15 border border-light-on-primary/20 text-label-sm text-light-on-primary">Site 114 – Charité Berlin (DE)</span>
+                  <span class="px-gutter-sm py-0.5 rounded bg-light-on-primary/15 border border-light-on-primary/20 text-label-sm text-light-on-primary-container">TMF Teammate</span>
+                </div>
+              </div>
+
+              <!-- Primary Actions -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" onclick="approveCurrentItem()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded bg-light-surface-container-lowest text-light-primary hover:bg-light-primary-tint transition-colors duration-state-change shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Approve</span>
+                </button>
+                <a href="../action-flows-desktop/ActionFlows.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded bg-light-on-primary/10 border border-light-on-primary/25 text-light-on-primary hover:bg-light-on-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+                  <span data-design-text-token="label-md" class="text-label-md">Correct…</span>
+                </a>
+                <a href="../action-flows-desktop/ActionFlows.html#reassign" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[36px] rounded bg-light-on-primary/10 border border-light-on-primary/25 text-light-on-primary hover:bg-light-on-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+                  <span data-design-text-token="label-md" class="text-label-md">Reassign…</span>
+                </a>
+                <button type="button" aria-label="More actions: Escalate to QA" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-on-primary/10 border border-light-on-primary/25 text-light-on-primary hover:bg-light-on-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- 1. What the AI Did + 2. Why (Evidence) -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">1. What the AI did</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md bg-light-surface-container-low p-gutter-md rounded border border-light-surface-variant">
+                <div>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant block">Proposed classification</span>
+                  <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Monitoring Visit Report</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant block mt-1">Zone 05 · Site Management / 05.04.03</span>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Confidence score</span>
+                    <span data-design-text-token="title-sm" class="text-title-sm text-on-warning-container tabular-nums">71%</span>
+                  </div>
+                  <div class="w-full h-2 bg-light-surface-container rounded-full overflow-hidden mb-2">
+                    <div class="h-full bg-warning rounded-full" style="width: 71%"></div>
+                  </div>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant block">Alternative considered: Site Visit Confirmation Letter (24%)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-surface-variant">
+              <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">2. Why (evidence &amp; uncertainty)</h3>
+              <ul class="flex flex-col gap-gutter-sm text-body-md text-light-on-surface">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-success mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Header contains <span class="bg-light-primary-tint px-1 rounded font-mono text-mono-sm">&#34;Monitoring Visit Report — ONC-301&#34;</span> (translated from German).</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-success mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span>Visit date (<span class="font-mono text-mono-sm">2026-11-03</span>) matches the scheduled interim monitoring visit for Site 114 – Charité Berlin.</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm bg-warning-container/60 border border-warning/20 rounded p-gutter-sm">
+                  <span class="material-symbols-outlined text-[18px] text-warning mt-0.5 shrink-0" aria-hidden="true">warning</span>
+                  <span class="text-on-warning-container"><strong>Key uncertainty:</strong> The Principal Investigator signature block on page 4 is blank, which lowered confidence by 18 points. The AI wasn&#39;t sure if this is a draft or final report.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 3. Document Viewer Placeholder + 4. Site Correspondence -->
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-gutter-md">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">3. Document</h3>
+                <span class="px-gutter-sm py-0.5 rounded bg-info-container text-on-info-container text-label-sm">German → English available</span>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between text-label-sm text-light-on-surface-variant">
+                  <span class="font-mono text-mono-sm text-light-on-surface">MVR_Site114_2026-11-03.pdf</span>
+                  <span>6 pages · 1.4 MB</span>
+                </div>
+                <div class="bg-light-surface-container-lowest border border-light-surface-variant rounded p-gutter-sm text-body-md text-light-on-surface">
+                  <p class="text-label-sm text-light-on-surface-variant mb-1">Page 4 excerpt (auto-translated):</p>
+                  <p>&#34;…monitoring findings reviewed with Dr. Weber. <mark class="bg-warning-container text-on-warning-container px-1 rounded">PI Signature: [Blank / Unsigned]</mark> Date: 03 Nov 2026…&#34;</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h3 data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">4. Site correspondence</h3>
+                  <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Next reminder in 2 days</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="bg-light-primary-tint/60 border border-light-primary/20 rounded p-gutter-sm">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="inline-flex items-center gap-1 text-label-sm text-light-on-primary-tint font-medium">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">smart_toy</span>
+                        <span>Site &amp; Study Mgmt Teammate</span>
+                      </span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">06 Dec 09:10 UTC</span>
+                    </div>
+                    <p class="text-body-md text-light-on-surface">Requested signed page 4 from Site 114 study coordinator.</p>
+                  </div>
+                  <div class="bg-light-surface-container-low border border-light-surface-variant rounded p-gutter-sm">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-label-sm text-light-on-surface font-medium">Dr. Weber · Site 114</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">06 Dec 14:22 UTC</span>
+                    </div>
+                    <p class="text-body-md text-light-on-surface">&#34;PI is at ESMO conference until Wednesday; will sign on return.&#34;</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-end pt-gutter-xs">
+                <button type="button" class="text-label-sm text-light-error hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error rounded">Escalate stuck thread</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 5. Audit Timeline (Inspection-Ready) -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="text-title-md text-light-on-surface">5. Audit timeline (21 CFR Part 11)</h3>
+              <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Immutable record · UTC</span>
+            </div>
+            <ol class="border-l-2 border-light-outline-variant ml-2 pl-gutter-md flex flex-col gap-gutter-sm text-body-md">
+              <li class="relative">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-primary absolute -left-[21px] top-1.5"></span>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="font-medium text-light-on-surface">TMF Teammate · Ingested &amp; classified document (71%)</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">2026-12-06 08:45:12 UTC</span>
+                </div>
+                <p class="text-label-sm text-light-on-surface-variant">Outcome: Held in Review Queue (confidence below 85% threshold; unsigned page 4).</p>
+              </li>
+              <li class="relative">
+                <span class="w-2.5 h-2.5 rounded-full bg-info absolute -left-[21px] top-1.5"></span>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="font-medium text-light-on-surface">Site &amp; Study Mgmt Teammate · Sent follow-up email</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">2026-12-06 09:10:03 UTC</span>
+                </div>
+                <p class="text-label-sm text-light-on-surface-variant">Outcome: Delivered to coordinator@charite-onc301.example.</p>
+              </li>
+              <li class="relative">
+                <span class="w-2.5 h-2.5 rounded-full bg-neutral absolute -left-[21px] top-1.5"></span>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span class="font-medium text-light-on-surface">Dana Mercer (ClinOps Lead) · Assigned for review</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">2026-12-08 06:14:00 UTC</span>
+                </div>
+                <p class="text-label-sm text-light-on-surface-variant">Reason: Pending human judgment on whether to file as draft or await wet-ink signature.</p>
+              </li>
+            </ol>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Undo Toast (shown on Approve) -->
+  <div id="undo-toast" role="status" class="hidden fixed bottom-6 right-6 z-50 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm rounded-lg shadow-lg flex items-center gap-gutter-md">
+    <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">check_circle</span>
+    <span data-design-text-token="body-md" class="text-body-md">Approved <span class="font-mono text-mono-sm">REV-2026-4812</span>.</span>
+    <button type="button" onclick="undoApprove()" class="text-label-md font-semibold text-dark-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded px-1">Undo</button>
+  </div>
+
+  <script>
+    function selectItem(id) {
+      var rows = document.querySelectorAll('#queue-list > li');
+      rows.forEach(function(r) {
+        r.setAttribute('aria-selected', 'false');
+        r.classList.remove('bg-light-primary-tint', 'border-l-4', 'border-light-primary');
+        r.classList.add('bg-light-surface-container-lowest');
+      });
+      var active = document.getElementById('row-' + id);
+      if (active) {
+        active.setAttribute('aria-selected', 'true');
+        active.classList.remove('bg-light-surface-container-lowest');
+        active.classList.add('bg-light-primary-tint', 'border-l-4', 'border-light-primary');
+        var title = active.querySelector('[data-design-text-token="title-sm"]').textContent;
+        document.getElementById('detail-title').textContent = title;
+      }
+    }
+
+    function approveCurrentItem() {
+      var row1 = document.getElementById('row-1');
+      if (row1 && !row1.classList.contains('hidden')) {
+        row1.classList.add('hidden');
+        selectItem(2);
+        document.getElementById('nav-queue-count').querySelector('span').textContent = '11';
+        document.getElementById('results-count').textContent = '11 of 46 items · 1 filter active';
+        document.getElementById('aria-live-region').textContent = 'Approved Monitoring Visit Report. Moved to next item: Conflicting document versions.';
+        var toast = document.getElementById('undo-toast');
+        toast.classList.remove('hidden');
+      }
+    }
+
+    function undoApprove() {
+      var row1 = document.getElementById('row-1');
+      if (row1) {
+        row1.classList.remove('hidden');
+        selectItem(1);
+        document.getElementById('nav-queue-count').querySelector('span').textContent = '12';
+        document.getElementById('results-count').textContent = '12 of 47 items · 1 filter active';
+        document.getElementById('undo-toast').classList.add('hidden');
+        document.getElementById('aria-live-region').textContent = 'Approval undone. Monitoring Visit Report restored to queue.';
+      }
+    }
+  </script>
+
+
+</body></html>
