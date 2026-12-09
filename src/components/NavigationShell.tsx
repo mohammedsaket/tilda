@@ -20,13 +20,6 @@ export function DesktopSidebar() {
     setAuditModalOpen,
   } = useOversight();
 
-  const handleTeammatesClick = () => {
-    setActiveView('overview');
-    window.setTimeout(() => {
-      document.getElementById('teammates')?.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
-  };
-
   return (
     <aside
       aria-label="Primary navigation"
@@ -118,12 +111,24 @@ export function DesktopSidebar() {
 
           <button
             type="button"
-            onClick={handleTeammatesClick}
-            className="w-full flex items-center justify-between px-gutter-sm py-gutter-sm rounded text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            onClick={() => setActiveView('teammates')}
+            aria-current={activeView === 'teammates' ? 'page' : undefined}
+            className={`w-full flex items-center justify-between px-gutter-sm py-gutter-sm rounded transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+              activeView === 'teammates'
+                ? 'bg-light-primary-tint text-light-on-primary-tint'
+                : 'text-light-on-surface hover:bg-light-surface-container-low'
+            }`}
           >
             <span className="flex items-center gap-gutter-sm">
-              <Bot className="w-[18px] h-[18px] text-light-on-surface-variant" aria-hidden="true" />
-              <span className="text-label-md whitespace-nowrap">Teammates</span>
+              <Bot
+                className={`w-[18px] h-[18px] ${
+                  activeView === 'teammates' ? 'text-light-on-primary-tint' : 'text-light-on-surface-variant'
+                }`}
+                aria-hidden="true"
+              />
+              <span className={`text-label-md whitespace-nowrap ${activeView === 'teammates' ? 'font-semibold' : ''}`}>
+                Teammates
+              </span>
             </span>
           </button>
 
@@ -170,13 +175,6 @@ export function TabletHeader() {
     triggerSync,
     setAuditModalOpen,
   } = useOversight();
-
-  const handleTeammatesClick = () => {
-    setActiveView('overview');
-    window.setTimeout(() => {
-      document.getElementById('teammates')?.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
-  };
 
   return (
     <header className="hidden md:flex lg:hidden bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg py-gutter-sm flex-col gap-gutter-sm">
@@ -244,8 +242,13 @@ export function TabletHeader() {
         </button>
         <button
           type="button"
-          onClick={handleTeammatesClick}
-          className="px-gutter-sm py-1.5 rounded text-light-on-surface hover:bg-light-surface-container-low text-label-sm whitespace-nowrap"
+          onClick={() => setActiveView('teammates')}
+          aria-current={activeView === 'teammates' ? 'page' : undefined}
+          className={`px-gutter-sm py-1.5 rounded text-label-sm whitespace-nowrap ${
+            activeView === 'teammates'
+              ? 'bg-light-primary-tint text-light-on-primary-tint font-semibold'
+              : 'text-light-on-surface hover:bg-light-surface-container-low'
+          }`}
         >
           Teammates
         </button>
@@ -263,13 +266,6 @@ export function TabletHeader() {
 
 export function MobileBottomNav() {
   const { activeView, setActiveView, pendingCount } = useOversight();
-
-  const handleTeammatesClick = () => {
-    setActiveView('overview');
-    window.setTimeout(() => {
-      document.getElementById('teammates')?.scrollIntoView({ behavior: 'smooth' });
-    }, 50);
-  };
 
   return (
     <nav
@@ -304,11 +300,14 @@ export function MobileBottomNav() {
       </button>
       <button
         type="button"
-        onClick={handleTeammatesClick}
-        className="flex flex-col items-center justify-center min-h-[44px] text-light-on-surface-variant"
+        onClick={() => setActiveView('teammates')}
+        aria-current={activeView === 'teammates' ? 'page' : undefined}
+        className={`flex flex-col items-center justify-center min-h-[44px] ${
+          activeView === 'teammates' ? 'text-light-primary' : 'text-light-on-surface-variant'
+        }`}
       >
         <Bot className="w-5 h-5" aria-hidden="true" />
-        <span className="text-label-sm">Teammates</span>
+        <span className={`text-label-sm ${activeView === 'teammates' ? 'font-semibold' : ''}`}>Teammates</span>
       </button>
     </nav>
   );

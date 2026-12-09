@@ -5,9 +5,7 @@ import {
   CloudOff,
   Flag,
   Mail,
-  PauseCircle,
   Play,
-  PlayCircle,
   RefreshCw,
   Clock,
   Table2,
@@ -229,219 +227,45 @@ export function OverviewDashboard() {
               </section>
             )}
 
-            {/* Row 2: AI Teammates */}
-            <section id="teammates" aria-labelledby="teammates-heading" className="flex flex-col gap-gutter-md">
+            <section aria-labelledby="teammates-heading" className="flex flex-col gap-gutter-sm">
               <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                 <h2 id="teammates-heading" className="text-title-md text-light-on-surface">
-                  AI Teammates
+                  Live teammates
                 </h2>
-                <span className="text-label-sm text-light-on-surface-variant hidden md:inline">
-                  Click a live teammate to open its filtered review queue
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-gutter-md items-stretch">
-                {/* Teammate 1: TMF Teammate (or Degraded Paused State from Screen 5) */}
-                {systemMode === 'degraded_teammate' ? (
-                  <article className="h-full bg-light-surface-container-lowest border border-warning rounded-lg p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-md">
-                    <div className="flex items-start justify-between gap-gutter-sm">
-                      <div>
-                        <h3 className="text-title-sm text-light-on-surface">TMF Teammate</h3>
-                        <p className="text-label-sm text-light-on-surface-variant">
-                          eTMF classification &amp; QC
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container shrink-0">
-                        <PauseCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span className="text-label-sm">Paused</span>
-                      </span>
-                    </div>
-                    <p className="text-body-md text-on-warning-container bg-warning-container/60 p-gutter-sm rounded">
-                      Paused: awaiting eTMF credentials. Service account token for Veeva Vault expired at 06:00 UTC. Re-authenticate to resume filing.
-                    </p>
-                    <div className="flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => setSystemMode('normal')}
-                        className="px-gutter-sm py-1.5 rounded bg-light-primary text-light-on-primary text-label-sm hover:bg-light-primary-container"
-                      >
-                        Re-authenticate token
-                      </button>
-                    </div>
-                  </article>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => navigateToQueueWithFilter({ teammateTab: 'tmf' })}
-                    className="text-left h-full bg-light-primary text-light-on-primary rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md shadow-sm hover:bg-light-primary-container transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
-                  >
-                    <div className="flex items-start justify-between gap-gutter-sm w-full">
-                      <div>
-                        <h3 className="text-title-sm text-light-on-primary">
-                          {TEAMMATES[0].name}
-                        </h3>
-                        <p className="text-label-sm text-light-on-primary-container">
-                          {TEAMMATES[0].subtitle}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container shrink-0">
-                        <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span className="text-label-sm">Running</span>
-                      </span>
-                    </div>
-
-                    <div className="flex items-end justify-between gap-gutter-sm w-full">
-                      <div>
-                        <span className="text-label-sm text-light-on-primary-container block">
-                          Acceptance rate ({dateRange})
-                        </span>
-                        <span className="text-headline-sm text-light-on-primary tabular-nums">
-                          {TEAMMATES[0].acceptanceRate[dateRange]}%
-                        </span>
-                      </div>
-                      <svg
-                        width="84"
-                        height="28"
-                        viewBox="0 0 84 28"
-                        aria-label="TMF Teammate acceptance trend"
-                        className="shrink-0"
-                      >
-                        <polyline
-                          fill="none"
-                          stroke="#D5F6FF"
-                          strokeWidth="2"
-                          points="2,20 16,18 30,19 44,14 58,12 72,10 82,8"
-                        />
-                      </svg>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-on-primary/20 w-full">
-                      <div>
-                        <span className="text-label-sm text-light-on-primary-container block">
-                          Completed
-                        </span>
-                        <span className="text-title-sm text-light-on-primary tabular-nums">
-                          {Math.round(TEAMMATES[0].completed[dateRange] * studyScaleMultiplier)}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-label-sm text-light-on-primary-container block">
-                          In progress
-                        </span>
-                        <span className="text-title-sm text-light-on-primary tabular-nums">
-                          {Math.max(2, Math.round(TEAMMATES[0].inProgress * studyScaleMultiplier))}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-label-sm text-light-on-primary-container block">
-                          Escalated
-                        </span>
-                        <span className="text-title-sm text-warning-container tabular-nums">
-                          {scopedPendingItems.filter((i) => i.teammateId === 'tmf').length}
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                )}
-
-                {/* Teammate 2: Site & Study Management */}
                 <button
                   type="button"
-                  onClick={() => navigateToQueueWithFilter({ teammateTab: 'sites' })}
-                  className="text-left h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2"
+                  onClick={() => setActiveView('teammates')}
+                  className="text-label-md text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded"
                 >
-                  <div className="flex items-start justify-between gap-gutter-sm w-full">
-                    <div>
-                      <h3 className="text-title-sm text-light-on-surface">
-                        {TEAMMATES[1].name}
-                      </h3>
-                      <p className="text-label-sm text-light-on-surface-variant">
-                        {TEAMMATES[1].subtitle}
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container shrink-0">
-                      <PlayCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span className="text-label-sm">Running</span>
-                    </span>
-                  </div>
-
-                  <div className="flex items-end justify-between gap-gutter-sm w-full">
-                    <div>
-                      <span className="text-label-sm text-light-on-surface-variant block">
-                        Acceptance rate ({dateRange})
-                      </span>
-                      <span className="text-headline-sm text-light-on-surface tabular-nums">
-                        {TEAMMATES[1].acceptanceRate[dateRange]}%
-                      </span>
-                    </div>
-                    <svg
-                      width="84"
-                      height="28"
-                      viewBox="0 0 84 28"
-                      aria-label="Site and Study Management acceptance trend"
-                      className="shrink-0"
-                    >
-                      <polyline
-                        fill="none"
-                        stroke="#1D4ED8"
-                        strokeWidth="2"
-                        points="2,22 16,21 30,17 44,18 58,15 72,13 82,11"
-                      />
-                    </svg>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-surface-variant w-full">
-                    <div>
-                      <span className="text-label-sm text-light-on-surface-variant block">
-                        Completed
-                      </span>
-                      <span className="text-title-sm text-light-on-surface tabular-nums">
-                        {Math.round(TEAMMATES[1].completed[dateRange] * studyScaleMultiplier)}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-label-sm text-light-on-surface-variant block">
-                        In progress
-                      </span>
-                      <span className="text-title-sm text-info tabular-nums">
-                        {Math.max(1, Math.round(TEAMMATES[1].inProgress * studyScaleMultiplier))}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-label-sm text-light-on-surface-variant block">
-                        Escalated
-                      </span>
-                      <span className="text-title-sm text-warning tabular-nums">
-                        {scopedPendingItems.filter((i) => i.teammateId === 'sites').length}
-                      </span>
-                    </div>
-                  </div>
+                  Open teammates
                 </button>
-
-                {/* Teammates 3 & 4 (Coming soon) */}
-                {TEAMMATES.slice(2).map((tm) => (
-                  <div
-                    key={tm.id}
-                    aria-disabled="true"
-                    className="h-full bg-light-surface-container-low border border-light-surface-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md cursor-not-allowed"
-                  >
-                    <div className="flex items-start justify-between gap-gutter-sm">
-                      <div>
-                        <h3 className="text-title-sm text-light-on-surface-variant">{tm.name}</h3>
-                        <p className="text-label-sm text-light-on-surface-variant">{tm.subtitle}</p>
-                      </div>
-                      <span className="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-neutral-container text-on-neutral-container shrink-0">
-                        <span className="text-label-sm">Coming soon</span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                {TEAMMATES.filter((teammate) => teammate.live).map((teammate) => {
+                  const waiting = scopedPendingItems.filter((item) => item.teammateId === teammate.teammateKey).length;
+                  const paused = systemMode === 'degraded_teammate' && teammate.teammateKey === 'tmf';
+                  return (
+                    <button
+                      key={teammate.id}
+                      type="button"
+                      onClick={() => setActiveView('teammates')}
+                      className="text-left bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                    >
+                      <span className="min-w-0">
+                        <span className="text-title-sm text-light-on-surface block">{teammate.name}</span>
+                        <span className="text-label-sm text-light-on-surface-variant block">{teammate.subtitle}</span>
                       </span>
-                    </div>
-                    <p className="text-body-md text-light-on-surface-variant">{tm.description}</p>
-                    <div className="pt-gutter-sm border-t border-light-outline-variant/50">
-                      <span className="text-label-sm text-light-on-surface-variant">
-                        {tm.scheduledLabel}
+                      <span className="text-right shrink-0">
+                        <span className={`text-label-sm block ${paused ? 'text-warning' : 'text-success'}`}>
+                          {paused ? 'Paused' : 'Running'}
+                        </span>
+                        <span className="text-label-sm text-light-on-surface-variant tabular-nums block">
+                          {teammate.acceptanceRate[dateRange]}% · {waiting} waiting
+                        </span>
                       </span>
-                    </div>
-                  </div>
-                ))}
+                    </button>
+                  );
+                })}
               </div>
             </section>
 

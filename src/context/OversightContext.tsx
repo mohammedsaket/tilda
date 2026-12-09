@@ -35,7 +35,7 @@ import {
   ToastNotification,
 } from '../types/oversight';
 
-export type ActiveView = 'overview' | 'queue';
+export type ActiveView = 'overview' | 'queue' | 'teammates';
 
 interface PersistedState {
   items: ReviewItem[];

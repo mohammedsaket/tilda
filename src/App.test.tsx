@@ -72,6 +72,19 @@ describe('Oversight Console integration flows', () => {
     expect(screen.getByText(/Correction saved & logged/i)).toBeInTheDocument();
   });
 
+  it('opens a teammates workspace that is separate from the overview', () => {
+    render(<App />);
+
+    fireEvent.click(screen.getAllByRole('button', { name: /^Teammates$/i })[0]);
+
+    expect(screen.getAllByRole('heading', { name: 'Teammates' }).length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { name: 'TMF Teammate' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /items awaiting review/i })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Review TMF Teammate queue/i }));
+    expect(screen.getAllByRole('heading', { name: 'Review Queue' }).length).toBeGreaterThan(0);
+  });
+
   it('supports switching system state preview to Sync Error and displays alert banner', () => {
     render(<App />);
     const stateSelect = screen.getByLabelText(/Preview system state/i);

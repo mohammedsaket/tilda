@@ -3,6 +3,7 @@ import { DesktopSidebar, MobileBottomNav, TabletHeader } from './components/Navi
 import { DesktopTopBar } from './components/TopBar';
 import { OverviewDashboard } from './components/OverviewDashboard';
 import { ReviewQueueWorkspace } from './components/ReviewQueueWorkspace';
+import { TeammatesWorkspace } from './components/TeammatesWorkspace';
 import { CorrectDrawer } from './components/CorrectDrawer';
 import { ReassignModal } from './components/ReassignModal';
 import { ToastContainer } from './components/ToastContainer';
@@ -35,7 +36,9 @@ function ConsoleLayout() {
         <DesktopTopBar />
 
         <ErrorBoundary>
-          {activeView === 'overview' ? <OverviewDashboard /> : <ReviewQueueWorkspace />}
+          {activeView === 'overview' && <OverviewDashboard />}
+          {activeView === 'queue' && <ReviewQueueWorkspace />}
+          {activeView === 'teammates' && <TeammatesWorkspace />}
         </ErrorBoundary>
       </div>
 

@@ -20,11 +20,14 @@ export function DesktopTopBar() {
     ? `${selectedStudy.id} · ${selectedStudy.phase} · ${selectedStudy.sitesCount} sites · Tuesday, 08 Dec 2026`
     : '4 live studies · 60 sites · 2 active AI Teammates · Tuesday, 08 Dec 2026';
 
-  const title = activeView === 'overview' ? 'Overview' : 'Review Queue';
+  const title =
+    activeView === 'overview' ? 'Overview' : activeView === 'teammates' ? 'Teammates' : 'Review Queue';
   const subtitle =
     activeView === 'overview'
       ? overviewSubtitle
-      : 'Human judgment for uncertain AI calls · Dec 2026';
+      : activeView === 'teammates'
+        ? 'Each AI teammate’s filings, acceptance, and what it handed back'
+        : 'Human judgment for uncertain AI calls · Dec 2026';
 
   const ranges: DateRangeOption[] = ['7d', '30d', '90d'];
 

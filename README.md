@@ -29,7 +29,7 @@ No API key or backend is required. Review decisions persist in `localStorage` un
 
 ## How to use it
 
-1. **Overview** is the morning scan: items awaiting review, teammate acceptance, escalations by reason, and a live activity feed. Change the study scope or the 7 / 30 / 90 day range and the numbers follow.
+1. **Overview** is the morning scan: items awaiting review, portfolio scale, escalations by reason, and a live activity feed. **Teammates** is a separate page for each AI teammate — acceptance, what it filed, and the documents it handed back. Change the study scope or the 7 / 30 / 90 day range and the numbers follow.
 2. **Start reviewing** opens the queue. Search by document, site, or ID. Filter by site, type, confidence, and escalation reason. Sort by urgency, confidence, age, or study. Group by study, confidence tier, or teammate.
 3. Select a row to open the **detail** pane (a full-screen detail on tablet and phone): proposed TMF classification, evidence, excerpt, correspondence, and the audit timeline.
 4. **Approve**, **Correct**, **Reassign**, escalate to QA, or send a site follow-up. Approve can be undone for a few seconds. A correction requires a reason of at least 15 characters before it saves.
@@ -63,7 +63,7 @@ Data flows in one direction:
 
 React context is the store. The session is one workspace with a handful of actions, so a second state library would sit between the components and the data without earning its place. Search uses `useDeferredValue` so typing stays responsive if the queue grows. Derived lists (`filteredItems`, `groupedItems`, audit rollup) are memoized.
 
-The view is two screens, not a router: Overview and Review Queue. Tablet and phone keep a local “detail open” flag so the list and the record can stack. Dialogs (correct, reassign, shortcuts, audit log) live at the shell so they can be opened from keyboard shortcuts and closed with Escape.
+The view is three screens, not a router: Overview (what needs a decision today), Teammates (how each AI teammate is performing and which items it handed back), and Review Queue. Tablet and phone keep a local “detail open” flag so the list and the record can stack. Dialogs (correct, reassign, shortcuts, audit log) live at the shell so they can be opened from keyboard shortcuts and closed with Escape.
 
 ## Key technical decisions
 
